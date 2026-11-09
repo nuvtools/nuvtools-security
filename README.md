@@ -439,7 +439,15 @@ builder.Services.AddAuthentication()
 public IActionResult Get() => Ok(User.GetEntraWorkloadApplicationId());
 ```
 
-The caller asks for a token with `new DefaultAzureCredential().GetTokenAsync(new(["api://<tenant id>/my-api-uat/.default"]))`. The receiving API's App ID URI comes from an Entra app registration left on v1 tokens (the default), because a managed identity is issued a v1 token whose `aud` is the URI it asked for. Every app in the tenant can ask Entra for that token; the allowlist is what decides who may call.
+The caller puts the token on its `HttpClient` with `AddEntraWorkloadToken`. It takes the `TokenCredential` registered in the container (usually `DefaultAzureCredential`, which picks the managed identity), or one passed in:
+
+```csharp
+builder.Services.AddSingleton<TokenCredential>(new DefaultAzureCredential());
+builder.Services.AddHttpClient<IMyApiClient, MyApiClient>(c => c.BaseAddress = new Uri("https://my-api/"))
+    .AddEntraWorkloadToken("api://<tenant id>/my-api-uat/.default");
+```
+
+The receiving API's App ID URI comes from an Entra app registration left on v1 tokens (the default), because a managed identity is issued a v1 token whose `aud` is the URI it asked for. Every app in the tenant can ask Entra for that token; the allowlist is what decides who may call.
 
 ### Adaptive CAPTCHA
 

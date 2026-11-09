@@ -7,8 +7,8 @@
 		<Authors>Nuv Tools</Authors>
 		<Copyright>Copyright © 2026 Nuv Tools</Copyright>
 		<PackageProjectUrl>https://nuvtools.com</PackageProjectUrl>
-		<Description>An ASP.NET Core authentication scheme for service-to-service calls authenticated with a Microsoft Entra workload token — a managed identity — from an allowlisted application. No shared secret.</Description>
-		<Version>10.0.0</Version>
+		<Description>An ASP.NET Core authentication scheme for service-to-service calls authenticated with a Microsoft Entra workload token — a managed identity — from an allowlisted application, and the HttpClient handler that sends one. No shared secret.</Description>
+		<Version>10.0.1</Version>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 		<EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
 		<PackageIcon>icon.png</PackageIcon>
@@ -35,6 +35,8 @@
 
 	<ItemGroup>
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+		<!-- TokenCredential, for the calling side (AddEntraWorkloadToken). -->
+		<PackageReference Include="Azure.Core" Version="1.64.0" />
 	</ItemGroup>
 
 	<!-- The bearer handler is per target framework, so its version follows the framework's. -->
