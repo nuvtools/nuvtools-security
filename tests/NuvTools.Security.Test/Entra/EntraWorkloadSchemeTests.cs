@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
@@ -34,6 +35,10 @@ public class EntraWorkloadSchemeTests
     {
         var builder = WebApplication.CreateBuilder();
         builder.WebHost.UseTestServer();
+
+        // In-memory keys: the default key ring writes unencrypted keys to the runner's disk and
+        // logs a warning (XmlKeyManager[35]) for every host the tests start.
+        builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
 
         builder.Services.AddAuthentication().AddEntraWorkload(Scheme, options =>
         {
