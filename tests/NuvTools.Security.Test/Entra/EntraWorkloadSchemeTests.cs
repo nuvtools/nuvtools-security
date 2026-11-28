@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.KeyManagement;
+using Microsoft.AspNetCore.DataProtection.Repositories;
+using Microsoft.AspNetCore.DataProtection.XmlEncryption;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
@@ -14,6 +17,7 @@ using NuvTools.Security.AspNetCore.Entra;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Security.Cryptography;
+using System.Xml.Linq;
 
 namespace NuvTools.Security.Test;
 
@@ -36,9 +40,14 @@ public class EntraWorkloadSchemeTests
         var builder = WebApplication.CreateBuilder();
         builder.WebHost.UseTestServer();
 
-        // In-memory keys: the default key ring writes unencrypted keys to the runner's disk and
-        // logs a warning (XmlKeyManager[35]) for every host the tests start.
-        builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
+        // Throwaway keys kept in memory: the default key ring writes a key to the user profile for
+        // every host the tests start (unencrypted on Linux, which logs XmlKeyManager[35]).
+        builder.Services.AddDataProtection();
+        builder.Services.Configure<KeyManagementOptions>(options =>
+        {
+            options.XmlRepository = new InMemoryXmlRepository();
+            options.XmlEncryptor = new NullXmlEncryptor();
+        });
 
         builder.Services.AddAuthentication().AddEntraWorkload(Scheme, options =>
         {
@@ -162,5 +171,20 @@ public class EntraWorkloadSchemeTests
             Assert.That(new EntraWorkloadOptions { TenantId = TenantId, Audience = Audience, AllowedApplicationIds = [" "] }.IsConfigured, Is.False);
             Assert.That(new EntraWorkloadOptions { TenantId = TenantId, Audience = Audience, AllowedApplicationIds = [AllowedApp] }.IsConfigured, Is.True);
         }
+    }
+}
+
+internal sealed class InMemoryXmlRepository : IXmlRepository
+{
+    private readonly List<XElement> _elements = [];
+
+    public IReadOnlyCollection<XElement> GetAllElements()
+    {
+        lock (_elements) return [.. _elements.Select(e => new XElement(e))];
+    }
+
+    public void StoreElement(XElement element, string friendlyName)
+    {
+        lock (_elements) _elements.Add(new XElement(element));
     }
 }
