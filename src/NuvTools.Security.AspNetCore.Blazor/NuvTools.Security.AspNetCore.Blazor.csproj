@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
 
 	<PropertyGroup>
-		<TargetFrameworks>net8;net9;net10.0</TargetFrameworks>
+		<TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 
@@ -10,7 +10,7 @@
 		<Copyright>Copyright © 2026 Nuv Tools</Copyright>
 		<PackageProjectUrl>https://nuvtools.com</PackageProjectUrl>
 		<Description>Authentication state providers for Blazor applications with JWT and OIDC support, plus an adaptive CAPTCHA component.</Description>
-		<Version>10.3.5</Version>
+		<Version>11.0.0</Version>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 		<EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
 		<PackageIcon>icon.png</PackageIcon>
@@ -19,6 +19,10 @@
 		<RepositoryUrl>https://github.com/nuvtools/nuvtools-security</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
 		<AnalysisLevel>latest</AnalysisLevel>
+		<!-- BL0016 (SDK 11) asks for every JS interop call to be wrapped in try/catch. These are library
+		     services: a failed call is reported to the caller, who decides what it means, so the
+		     exception is let through on purpose. -->
+		<NoWarn>$(NoWarn);BL0016</NoWarn>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageTags>NuvTools Security Blazor Authentication OIDC Captcha reCAPTCHA</PackageTags>
 
@@ -56,15 +60,20 @@
 	</ItemGroup>
 	
 	<ItemGroup>
-		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="10.0.13" Condition="'$(TargetFramework)' == 'net10.0'" />
-		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="9.0.21" Condition="'$(TargetFramework)' == 'net9'" />
-		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="8.0.32" Condition="'$(TargetFramework)' == 'net8'" />
-		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="10.0.13" Condition="'$(TargetFramework)' == 'net10.0'" />
-		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="9.0.21" Condition="'$(TargetFramework)' == 'net9'" />
-		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="8.0.32" Condition="'$(TargetFramework)' == 'net8'" />
-		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.13" />
-		<PackageReference Include="NuvTools.AspNetCore.Blazor" Version="10.1.12" />
-		<PackageReference Include="NuvTools.Common" Version="10.0.12" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="8.0.34" Condition="'$(TargetFramework)' == 'net8.0'" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="9.0.23" Condition="'$(TargetFramework)' == 'net9.0'" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="10.0.15" Condition="'$(TargetFramework)' == 'net10.0'" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="8.0.34" Condition="'$(TargetFramework)' == 'net8.0'" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="9.0.23" Condition="'$(TargetFramework)' == 'net9.0'" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="10.0.15" Condition="'$(TargetFramework)' == 'net10.0'" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" Condition="'$(TargetFramework)' == 'net8.0'" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="9.0.23" Condition="'$(TargetFramework)' == 'net9.0'" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.15" Condition="'$(TargetFramework)' == 'net10.0'" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
+		<PackageReference Include="NuvTools.AspNetCore.Blazor" Version="11.0.0" />
+		<PackageReference Include="NuvTools.Common" Version="11.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -18,7 +18,7 @@ The solution follows a standard .NET library pattern with multi-targeting suppor
 - **src/NuvTools.Security.Signing.Azure** - Azure Key Vault implementation of the signing key contract
 - **tests/NuvTools.Security.Test** - NUnit test project
 
-All libraries target net8, net9, and net10.0 frameworks.
+All libraries target net8.0, net9.0, net10.0 and net11.0. Building requires the .NET 11 SDK.
 
 ## Build and Test Commands
 
@@ -298,7 +298,7 @@ Each package has its own manually-run publish workflow (`security-publish.yml`, 
 
 ## Testing
 
-The test project uses NUnit 4.x and targets net10.0. Test files follow the naming convention `{ComponentName}Tests.cs`:
+The test project uses NUnit 4.x and targets net10.0 and net11.0. On .NET 11, `JwtHelper` throws `FormatException` for an invalid (non-canonical Base64) token where .NET 8–10 threw `JsonException`; the tests accept either. Test files follow the naming convention `{ComponentName}Tests.cs`:
 - ClaimsPrincipalExtensionsTests.cs
 - HashHelperTests.cs
 - AesEncryptionHelperTests.cs
@@ -319,16 +319,26 @@ The test project uses NUnit 4.x and targets net10.0. Test files follow the namin
 
 ## Dependencies
 
+.NET platform packages (`Microsoft.Extensions.*`, `Microsoft.AspNetCore.*`) are referenced per target framework from that framework's own .NET line: net8.0 → 8.0.x, net9.0 → 9.0.x, net10.0 → 10.0.x, net11.0 → 11.0.x. The exception is the Azure SDK: `Azure.Core` 1.64+ requires `Microsoft.Extensions.*` >= 10.0.10 on every framework, so `NuvTools.Security.Signing.Azure` keeps them on the 10.0 line below net11.0. NuvTools.* package references follow the current major (11.0.0). See each `.csproj` for exact versions.
+
 ### NuvTools.Security
-- System.IdentityModel.Tokens.Jwt [8.15.0,8.16.0)
-- Microsoft.AspNetCore.Authorization [10.0.2,10.1.0)
+- System.IdentityModel.Tokens.Jwt
+- Microsoft.AspNetCore.Authorization (per target framework)
 
 ### NuvTools.Security.AspNetCore
-- Microsoft.Extensions.Options.ConfigurationExtensions [10.0.2,10.1.0)
-- FrameworkReference: Microsoft.AspNetCore.App
+- NuvTools.Common
+- NuvTools.Security (project reference)
+- FrameworkReference: Microsoft.AspNetCore.App (it also supplies Microsoft.Extensions.Options.ConfigurationExtensions; do not add that as a package reference, NU1510)
 
 ### NuvTools.Security.AspNetCore.Blazor
-- NuvTools.AspNetCore.Blazor 10.1.0
+- NuvTools.AspNetCore.Blazor, NuvTools.Common
 - NuvTools.Security (project reference)
-- Microsoft.AspNetCore.Components.Authorization (version varies by target framework)
-- Microsoft.AspNetCore.Components.WebAssembly.Authentication (version varies by target framework)
+- Microsoft.AspNetCore.Components.Authorization (per target framework)
+- Microsoft.AspNetCore.Components.WebAssembly.Authentication (per target framework)
+- Microsoft.Extensions.Options.ConfigurationExtensions (per target framework)
+- Analyzer BL0016 (new in SDK 11, asks for every JS interop call to be wrapped in try/catch) is suppressed on purpose: these are library services, so a failed JS interop call reaches the caller
+
+### NuvTools.Security.AspNetCore.Entra
+- Azure.Core
+- Microsoft.AspNetCore.Authentication.JwtBearer (per target framework)
+- FrameworkReference: Microsoft.AspNetCore.App

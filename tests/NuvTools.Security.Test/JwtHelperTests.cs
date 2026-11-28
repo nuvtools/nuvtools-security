@@ -132,10 +132,12 @@ public class JwtHelperTests
     [Test]
     public void ParseClaimsFromJwt_ShouldThrow_WhenInvalidJwt()
     {
+        // "jwt" is not canonical Base64: .NET 11 rejects it while decoding (FormatException), earlier
+        // runtimes decode it to bytes that are not JSON (JsonException). Either way the token is refused.
         // Act & Assert
         Assert.That(
             () => JwtHelper.ParseClaimsFromJwt("invalid.jwt.token"),
-            Throws.TypeOf<JsonException>()
+            Throws.InstanceOf<FormatException>().Or.InstanceOf<JsonException>()
         );
     }
 
@@ -143,10 +145,12 @@ public class JwtHelperTests
     [Test]
     public void IsTokenExpired_ShouldReturnTrue_WhenInvalidJwt()
     {
+        // "jwt" is not canonical Base64: .NET 11 rejects it while decoding (FormatException), earlier
+        // runtimes decode it to bytes that are not JSON (JsonException). Either way the token is refused.
         // Act & Assert
         Assert.That(
             () => JwtHelper.IsTokenExpired("invalid.jwt.token"),
-            Throws.TypeOf<JsonException>()
+            Throws.InstanceOf<FormatException>().Or.InstanceOf<JsonException>()
         );
 
         var token = JwtHelper.Generate(SecretKey, Issuer, Audience, _testClaims, DateTime.UtcNow.AddMinutes(-1));

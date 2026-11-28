@@ -36,6 +36,6 @@ jobs:
       project: src/NuvTools.Security.AspNetCore.Blazor/NuvTools.Security.AspNetCore.Blazor.csproj
       package-id: NuvTools.Security.AspNetCore.Blazor
       tag-prefix: blazor-v
-      target-frameworks: "net8.0 net9.0 net10.0"
+      target-frameworks: "net8.0 net9.0 net10.0 net11.0"
       push: ${{ inputs.push == true }}
     secrets: inherit

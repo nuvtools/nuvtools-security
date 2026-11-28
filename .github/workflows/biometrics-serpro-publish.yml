@@ -36,6 +36,6 @@ jobs:
       project: src/NuvTools.Security.Biometrics.Serpro/NuvTools.Security.Biometrics.Serpro.csproj
       package-id: NuvTools.Security.Biometrics.Serpro
       tag-prefix: biometrics-serpro-v
-      target-frameworks: "net8.0 net9.0 net10.0"
+      target-frameworks: "net8.0 net9.0 net10.0 net11.0"
       push: ${{ inputs.push == true }}
     secrets: inherit

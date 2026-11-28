@@ -3,7 +3,7 @@
 [![NuGet](https://img.shields.io/nuget/v/NuvTools.Security.svg)](https://www.nuget.org/packages/NuvTools.Security/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A suite of .NET libraries for implementing security features in ASP.NET Core and Blazor applications, including JWT authentication, cryptography, claims-based authorization, and authentication state management. These libraries target modern .NET platforms, including .NET 8, .NET 9, and .NET 10.
+A suite of .NET libraries for implementing security features in ASP.NET Core and Blazor applications, including JWT authentication, cryptography, claims-based authorization, and authentication state management. These libraries target modern .NET platforms, including .NET 8, .NET 9, .NET 10, and .NET 11.
 
 ## Libraries
 
@@ -724,7 +724,7 @@ builder.Services.AddSerproFaceVerification(builder.Configuration, sectionName: "
 
 ## Features
 
-- **Multi-targeting**: Compatible with .NET 8, .NET 9, and .NET 10
+- **Multi-targeting**: Compatible with .NET 8, .NET 9, .NET 10, and .NET 11
 - **Comprehensive documentation**: Full XML documentation for IntelliSense
 - **Modular design**: Use only what you need
 - **Modern C# features**: Uses nullable reference types, implicit usings, and primary constructors
@@ -804,7 +804,7 @@ verification.
 
 ## Requirements
 
-- .NET 8.0 SDK or higher
+- .NET 11 SDK to build the repository (the packages can be consumed from any of .NET 8, 9, 10 and 11)
 - Visual Studio 2022 (v17.11+) or Visual Studio Code with C# extension
 - NuvTools.AspNetCore.Blazor (for NuvTools.Security.AspNetCore.Blazor)
 

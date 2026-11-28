@@ -36,6 +36,6 @@ jobs:
       project: src/NuvTools.Security.Verification.Twilio/NuvTools.Security.Verification.Twilio.csproj
       package-id: NuvTools.Security.Verification.Twilio
       tag-prefix: verification-twilio-v
-      target-frameworks: "net8.0 net9.0 net10.0"
+      target-frameworks: "net8.0 net9.0 net10.0 net11.0"
       push: ${{ inputs.push == true }}
     secrets: inherit
